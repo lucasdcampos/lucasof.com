@@ -1,7 +1,7 @@
 ---
 title: Hello World
 date: 2025-08-15
-description: Test
+description: Trying to start a blog, for the sixth or seventh time
 ---
 
 This might be the sixth or seventh time I've tried to start a blog, but I always end up stopping posting.

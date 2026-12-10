@@ -1,0 +1,51 @@
+import type { IconType } from 'react-icons';
+import { FaJava } from 'react-icons/fa';
+import {
+  SiApachemaven,
+  SiC,
+  SiCmake,
+  SiCplusplus,
+  SiCss3,
+  SiDotnet,
+  SiFastapi,
+  SiFfmpeg,
+  SiGo,
+  SiHtml5,
+  SiJavascript,
+  SiNestjs,
+  SiPostgresql,
+  SiPython,
+  SiRaylib,
+  SiReact,
+  SiTailwindcss,
+  SiTypescript,
+  SiUnity,
+  SiWebassembly,
+} from 'react-icons/si';
+import { TbBrandCSharp } from 'react-icons/tb';
+
+/** By the name used in projects.ts. Anything without an icon shows only as text, in the details. */
+export const stackIcons: Record<string, IconType | undefined> = {
+  '.NET': SiDotnet,
+  C: SiC,
+  'C#': TbBrandCSharp,
+  'C++': SiCplusplus,
+  CMake: SiCmake,
+  CSS: SiCss3,
+  FastAPI: SiFastapi,
+  FFmpeg: SiFfmpeg,
+  Go: SiGo,
+  HTML: SiHtml5,
+  Java: FaJava,
+  JavaScript: SiJavascript,
+  Maven: SiApachemaven,
+  NestJS: SiNestjs,
+  Postgres: SiPostgresql,
+  Python: SiPython,
+  raylib: SiRaylib,
+  React: SiReact,
+  Tailwind: SiTailwindcss,
+  TypeScript: SiTypescript,
+  Unity: SiUnity,
+  WebAssembly: SiWebassembly,
+};

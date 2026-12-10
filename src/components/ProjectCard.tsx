@@ -1,52 +1,85 @@
-import React from 'react';
-import { FaExternalLinkAlt } from 'react-icons/fa';
+import { useRef } from 'react';
+import { FiMaximize2 } from 'react-icons/fi';
+import { Link } from 'react-router-dom';
+import type { Project } from '../data/projects';
+import { stackIcons } from '../data/stackIcons';
 
 interface ProjectCardProps {
-  title: string;
-  description: string;
-  stack: React.ReactNode;
-  link?: string;
+  project: Project;
+  /** Takes a whole row. */
+  wide?: boolean;
 }
 
-export default function ProjectCard({ title, description, stack, link }: ProjectCardProps) {
+export default function ProjectCard({ project, wide = false }: ProjectCardProps) {
+  const { id, name, small, work, date, description, stack, image } = project;
+  const link = useRef<HTMLAnchorElement>(null);
+
   return (
-    <div className="group relative bg-[var(--panel-bg-color)] rounded-xl p-6 border border-gray-200 dark:border-white/5 hover:border-[var(--accent-color)]/30 transition-all duration-300 hover:shadow-xl dark:hover:shadow-[var(--accent-color)]/5 flex flex-col justify-between overflow-hidden">
-      
-      <div className="absolute inset-0 bg-gradient-to-br from-[var(--accent-color)]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+    <li
+      className={`group relative flex flex-col rounded-xl border border-line bg-bg p-2 transition-colors hover:border-accent has-focus-visible:border-accent ${
+        wide ? 'sm:col-span-full' : ''
+      }`}
+    >
+      <div
+        className={`relative overflow-hidden rounded-t-lg ${wide ? 'aspect-8/5 sm:aspect-9/4' : 'aspect-8/5'}`}
+      >
+        <div className="size-full origin-top transition-transform duration-300 motion-safe:group-hover:scale-[1.03]">
+          <img
+            src={image.src}
+            alt=""
+            loading={small ? 'lazy' : undefined}
+            className="size-full origin-top-left object-cover"
+            style={{ objectPosition: image.cardPosition ?? 'top', transform: image.cardTransform }}
+          />
+        </div>
+        <div className={`image-fade absolute -inset-x-1 -bottom-px ${small ? 'h-3/5' : 'h-1/2'}`} />
+      </div>
 
-      <div className="relative z-10">
-        <div className="flex justify-between items-start mb-4">
-          <h2 className="text-xl font-bold text-[var(--text-color)] group-hover:text-[var(--accent-color)] transition-colors duration-300">
-            {title}
-          </h2>
-          {link && (
-            <a 
-              href={link} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="text-gray-400 hover:text-[var(--accent-color)] dark:hover:text-white transition-colors"
+      {/* Pulled up, so that the name sits on the blurred part of the image. */}
+      <div className={`z-1 flex flex-1 flex-col px-2.5 pb-2 ${small ? '-mt-8' : '-mt-10 sm:px-3'}`}>
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+          <h3 className={`leading-snug font-semibold ${small ? 'text-lg' : 'text-2xl'}`}>
+            {/* Covers the whole card. The state tells the page to open the details in place. */}
+            <Link
+              ref={link}
+              to={`/projects/${id}`}
+              state={{ fromGrid: true, keepScroll: true }}
+              className="after:absolute after:inset-0"
             >
-              <FaExternalLinkAlt size={14} />
-            </a>
-          )}
+              {name}
+            </Link>
+          </h3>
+          {work && <span className="mr-auto rounded-sm bg-fg px-1.5 text-sm font-medium text-bg">Work</span>}
+          {date && <span className="text-sm text-muted">{date}</span>}
         </div>
-        
-        <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6 line-clamp-2 transition-colors duration-300">
-          {description}
-        </p>
-      </div>
 
-      <div className="relative z-10 flex items-center justify-between mt-auto">
-        <div className="flex gap-3 text-gray-500 dark:text-gray-400 grayscale group-hover:grayscale-0 transition-all duration-500 text-xl">
-          {stack}
-        </div>
-        
-        {link && (
-          <span className="text-xs font-bold uppercase tracking-widest text-[var(--accent-color)] opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0">
-            View Project
+        <p className={`mt-1.5 ${small ? 'text-sm' : 'text-base'}`}>{description}</p>
+
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
+          {/* Above the link, to show each name on hover, so a click has to be passed on to it. */}
+          <ul
+            className="relative z-10 flex cursor-pointer items-center gap-2.5 text-muted"
+            onClick={() => link.current?.click()}
+          >
+            {stack.map(item => {
+              const Icon = stackIcons[item];
+              return Icon ? (
+                <li key={item} title={item}>
+                  <Icon size={18} aria-hidden="true" />
+                  <span className="sr-only">{item}</span>
+                </li>
+              ) : null;
+            })}
+          </ul>
+          <span
+            aria-hidden="true"
+            className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 group-hover:underline"
+          >
+            Details
+            <FiMaximize2 size={13} />
           </span>
-        )}
+        </div>
       </div>
-    </div>
+    </li>
   );
 }

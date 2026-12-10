@@ -2,6 +2,7 @@
 title: Por que eu não uso Linux?
 date: 2026-02-20
 description: Uma conversa sobre sistemas operacionais
+lang: pt
 ---
 
 Bom, o título desse post é na verdade uma mentira, pois eu uso Linux, só não como sistema principal.

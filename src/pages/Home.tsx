@@ -1,37 +1,79 @@
-import Layout from '../layouts/Layout';
+import { Link } from 'react-router-dom';
+import Avatar from '../components/Avatar';
+import PostList from '../components/PostList';
+import { projects } from '../data/projects';
+import { usePageTitle } from '../hooks/usePageTitle';
+import { posts } from '../lib/posts';
+
+const RECENT_POSTS = 3;
+const TOP_PROJECTS = 4;
+
+interface SectionProps {
+  title: string;
+  moreLabel: string;
+  moreHref: string;
+  children: React.ReactNode;
+}
+
+function Section({ title, moreLabel, moreHref, children }: SectionProps) {
+  return (
+    <section className="mt-16">
+      <div className="mb-5 flex items-baseline justify-between border-b border-line pb-2">
+        <h2 className="text-lg font-semibold">{title}</h2>
+        <Link to={moreHref} className="link text-sm">
+          {moreLabel}
+        </Link>
+      </div>
+      {children}
+    </section>
+  );
+}
 
 export default function Home() {
-  return (
-    <Layout>
-      <section className="flex flex-col-reverse md:flex-row items-center justify-center gap-12 mt-12 w-full mx-auto">
-        <div className="max-w-md text-center md:text-left flex flex-col items-center md:items-start">
-          <h1 className="text-4xl md:text-5xl font-bold mb-2">
-            Lucas Maciel de Campos.
-          </h1>
-          
-          <h2 className="text-xl font-medium mb-6 text-[var(--accent-color)]">
-            Fullstack Developer
-          </h2>
+  usePageTitle();
 
-          <p className="text-base leading-relaxed text-gray-600 dark:text-gray-400">
-            Hello! I'm a Brazilian software developer who likes to create random stuff. <br /><br />
-            I created this website to serve as my "home base" on the internet, 
-            sometimes I post some interesting things here or just share my projects. <br /><br />
-            I don't post much on my blog, but sometimes it's nice to see old posts.
+  return (
+    <>
+      <section className="flex flex-col gap-6 sm:flex-row sm:gap-8">
+        <Avatar className="size-32 shrink-0 rounded-md sm:size-44" />
+        <div>
+          <h1 className="text-3xl leading-tight font-bold">Lucas Maciel de Campos</h1>
+          <p className="mt-1 text-muted">Fullstack developer in São Paulo, Brazil</p>
+          <p className="mt-4">
+            I like to create random stuff: a programming language, a game engine, a Remote Play
+            client for the PS5. At work, I build crypto payments. This is my home base on the
+            internet, where I keep my projects and sometimes write.
+          </p>
+          <p className="mt-3">
+            <Link to="/about" className="link">Read my story</Link>
           </p>
         </div>
-
-        <div className="relative flex-shrink-0">
-          <div className="w-48 h-48 md:w-64 md:h-64 rounded-2xl overflow-hidden border-2 border-[var(--accent-color)]/20 shadow-2xl shadow-[var(--accent-color)]/10">
-            <img 
-              src="/lucas3.png" 
-              alt="Lucas Maciel de Campos" 
-              className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-500"
-            />
-          </div>
-          <div className="absolute -bottom-4 -right-4 w-full h-full border-2 border-gray-300 dark:border-gray-800 rounded-2xl -z-10 transition-colors duration-300" />
-        </div>
       </section>
-    </Layout>
+
+      <Section title="Blog" moreLabel="All posts" moreHref="/blog">
+        <PostList posts={posts.slice(0, RECENT_POSTS)} showYear />
+      </Section>
+
+      <Section title="Projects" moreLabel="All projects" moreHref="/projects">
+        <ul className="space-y-3">
+          {projects.slice(0, TOP_PROJECTS).map(project => (
+            <li key={project.id}>
+              <Link
+                to={`/projects/${project.id}`}
+                className="group block sm:grid sm:grid-cols-[8rem_1fr] sm:gap-4"
+              >
+                <span className="font-medium underline-offset-4 group-hover:text-accent group-hover:underline">
+                  {project.name}
+                </span>
+                <span className="block text-muted">
+                  {project.summary}
+                  {project.work && ' (work)'}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    </>
   );
 }

@@ -1,77 +1,37 @@
-import fm from "front-matter";
-import { Link } from "react-router-dom";
-
-interface PostEntry {
-  title: string;
-  date: string;
-  slug: string;
-  year: number;
-}
+import { Link } from 'react-router-dom';
+import { formatDate, type Post } from '../lib/posts';
 
 interface PostListProps {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  postFiles: Record<string, any>;
+  posts: Post[];
+  /** Leave out where a heading already gives the year. */
+  showYear?: boolean;
 }
 
-export default function PostList({ postFiles }: PostListProps) {
-  const posts: PostEntry[] = Object.entries(postFiles)
-    // Ignore posts that start with "_"
-    .filter(([path]) => {
-      const fileName = path.split('/').pop();
-      return !fileName?.startsWith('_');
-    })
-    .map(([path, content]) => {
-      const { attributes } = fm(content as string);
-      const data = attributes as { title: string; date: string | Date };
-
-      const dateStr = data.date instanceof Date
-        ? data.date.toISOString().split('T')[0]
-        : String(data.date);
-
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dateObj = new Date(y, m - 1, d);
-
-      return {
-        title: data.title,
-        date: dateStr,
-        slug: path.split('/').pop()?.replace('.md', '') || '',
-        year: dateObj.getFullYear(),
-      };
-    })
-    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
-
-  const years = Array.from(new Set(posts.map(p => p.year)));
-
+export default function PostList({ posts, showYear = false }: PostListProps) {
   return (
-    <div className="space-y-12">
-      {years.map(year => (
-        <section key={year} className="relative">
-          <h2 className="text-xl font-bold text-gray-400 dark:text-gray-600 mb-6 uppercase tracking-widest">
-            {year}
-          </h2>
-          <div className="flex flex-col gap-6">
-            {posts.filter(p => p.year === year).map(post => {
-              const [y, m, d] = post.date.split('-').map(Number);
-              const localDate = new Date(y, m - 1, d);
-
-              return (
-                <Link
-                  key={post.slug}
-                  to={`/post/${post.slug}`}
-                  className="group flex flex-col md:flex-row md:items-baseline gap-4"
-                >
-                  <time className="text-sm font-mono text-gray-500 w-24 tabular-nums">
-                    {localDate.toLocaleDateString('en-US', { month: 'short', day: '2-digit' })}
-                  </time>
-                  <span className="text-lg font-medium text-[var(--text-color)] group-hover:text-[var(--accent-color)] transition-colors duration-300">
-                    {post.title}
-                  </span>
-                </Link>
-              );
-            })}
-          </div>
-        </section>
+    <ul className="space-y-5">
+      {posts.map(post => (
+        <li key={post.slug}>
+          <Link to={`/post/${post.slug}`} className="group block">
+            <span className="flex items-baseline justify-between gap-6">
+              <span className="font-medium underline-offset-4 group-hover:text-accent group-hover:underline">
+                <span lang={post.lang}>{post.title}</span>
+              </span>
+              <time dateTime={post.date} className="shrink-0 text-sm text-muted">
+                {formatDate(post.date, {
+                  month: 'short',
+                  day: 'numeric',
+                  year: showYear ? 'numeric' : undefined,
+                })}
+              </time>
+            </span>
+            <span className="block text-muted">
+              <span lang={post.lang}>{post.description}</span>
+              {post.lang === 'pt' && ' (in Portuguese)'}
+            </span>
+          </Link>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }

@@ -1,49 +1,30 @@
-import Sidebar, { SIDEBAR_WIDTH } from '../components/Sidebar';
-import Navbar from '../components/Navbar';
-import { useEffect, useState } from 'react';
-import PageTransition from '../components/PageTransition';
+import { useEffect } from 'react';
+import { Outlet, useLocation, useNavigationType } from 'react-router-dom';
+import Header from '../components/Header';
 
-interface LayoutProps {
-  children: React.ReactNode;
-  layoutType?: 'sidebar' | 'navbar';
-}
-
-export default function Layout({ children, layoutType = 'navbar' }: LayoutProps) {
-  const isSidebar = layoutType === 'sidebar';
-  const minWidth = 768;
-  const [isDesktop, setIsDesktop] = useState(false);
+export default function Layout() {
+  const { pathname, state } = useLocation();
+  const keepScroll = state?.keepScroll === true;
+  const navigationType = useNavigationType();
 
   useEffect(() => {
-    const handleResize = () => setIsDesktop(window.innerWidth >= minWidth);
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const mainPadding = isSidebar && isDesktop ? { marginLeft: SIDEBAR_WIDTH } : {};
+    // On back and forward (POP) the browser restores the position itself.
+    if (navigationType !== 'POP' && !keepScroll) window.scrollTo(0, 0);
+  }, [pathname, navigationType, keepScroll]);
 
   return (
-    <div className="min-h-screen flex flex-col">
-      {isSidebar ? <Sidebar /> : <Navbar />}
-
-      <main
-        className={`px-8 flex flex-col gap-4 items-center flex-1 ${!isSidebar ? 'pt-24' : 'py-12'}`}
-        style={mainPadding}
-      >
-        <div className="w-full max-w-3xl">
-          <PageTransition>
-            {children}
-          </PageTransition>
-        </div>
+    <div className="mx-auto flex min-h-screen max-w-[50rem] flex-col px-5">
+      <Header />
+      <main className="flex-1 pt-10 pb-20 sm:pt-16">
+        <Outlet />
       </main>
-
-      <footer 
-        className="py-12 w-full text-center text-gray-500 text-sm"
-        style={mainPadding}
-      >
-        <div className="max-w-3xl mx-auto pt-8 border-t border-gray-200 dark:border-gray-800/20">
-          © {new Date().getFullYear()} lucasof. All rights reserved.
-        </div>
+      <footer className="flex flex-wrap justify-between gap-x-6 gap-y-1 border-t border-line py-6 text-sm text-muted">
+        <span>© {new Date().getFullYear()} Lucas Campos</span>
+        <span className="flex gap-5">
+          <a className="hover:text-fg" href="https://github.com/lucasdcampos">GitHub</a>
+          <a className="hover:text-fg" href="https://linkedin.com/in/lucazof">LinkedIn</a>
+          <a className="hover:text-fg" href="mailto:hi@lucasof.com">Email</a>
+        </span>
       </footer>
     </div>
   );

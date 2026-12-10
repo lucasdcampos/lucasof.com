@@ -1,32 +1,244 @@
 @import "tailwindcss";
-
-@custom-variant dark (&:where(.dark, .dark *));
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "@fontsource-variable/atkinson-hyperlegible-next/wght-italic.css";
+@import "@fontsource-variable/atkinson-hyperlegible-mono";
 
 :root {
-  --bg-color: #FFF8E7;
-  --text-color: #2D2A26;
-  --panel-bg-color: #F5EEDA;
-  --accent-color: #3B82F6;
-  
-  --sidebar-width: 320px;
-  --font-family: 'Tahoma', sans-serif;
+  color-scheme: light;
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #666666;
+  --line: #e4e4e4;
+  --code-bg: #f5f5f5;
+  --accent: #1f4fd8;
+
+  /* Same greens as GitHub. */
+  --contribution-0: #ebedf0;
+  --contribution-1: #9be9a8;
+  --contribution-2: #40c463;
+  --contribution-3: #30a14e;
+  --contribution-4: #216e39;
 }
 
-.dark {
-  --bg-color: #181e27;
-  --text-color: #E6EDF3;
-  --panel-bg-color: #1d232c;
-  --accent-color: #606afa;
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #121212;
+  --fg: #e6e6e6;
+  --muted: #9c9c9c;
+  --line: #2c2c2c;
+  --code-bg: #1c1c1c;
+  --accent: #8fb1ff;
+
+  --contribution-0: #222222;
+  --contribution-1: #0e4429;
+  --contribution-2: #006d32;
+  --contribution-3: #26a641;
+  --contribution-4: #39d353;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-code: var(--code-bg);
+  --color-accent: var(--accent);
+  --font-sans: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+  --font-mono: "Atkinson Hyperlegible Mono Variable", ui-monospace, monospace;
 }
 
 @layer base {
-  html, body, #root {
-    background-color: var(--bg-color);
-    color: var(--text-color);
-    font-family: var(--font-family);
-    margin: 0;
-    padding: 0;
-    min-height: 100vh;
-    transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), color 0.4s;
+  html {
+    scrollbar-gutter: stable;
+  }
+
+  /* The page behind an open modal stays still. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+@utility link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+@utility code-block {
+  overflow-x: auto;
+  padding: 1rem 1.125rem;
+  background-color: var(--code-bg);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+@layer components {
+  /* Blurs the bottom of a project's image and dissolves it into the card, under the name. */
+  .image-fade {
+    background-image: linear-gradient(to bottom, transparent, var(--bg) 80%);
+    backdrop-filter: blur(5px);
+    mask-image: linear-gradient(to bottom, transparent, black 40%);
+  }
+
+  .project-modal {
+    &::backdrop {
+      background-color: rgb(0 0 0 / 0.6);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      animation: modal-in 160ms ease-out;
+
+      &::backdrop {
+        animation: backdrop-in 160ms ease-out;
+      }
+    }
+  }
+
+  /* Body of a blog post, rendered from Markdown. */
+  .post-body {
+    font-size: 1.125rem;
+    line-height: 1.7;
+    overflow-wrap: break-word;
+
+    > * + * {
+      margin-top: 1.25em;
+    }
+
+    h2,
+    h3,
+    h4 {
+      font-weight: 650;
+      line-height: 1.3;
+    }
+
+    h2 {
+      margin-top: 2.25em;
+      font-size: 1.375rem;
+    }
+
+    h3 {
+      margin-top: 2em;
+      font-size: 1.1875rem;
+    }
+
+    :is(h2, h3, h4) + * {
+      margin-top: 0.6em;
+    }
+
+    a {
+      @apply link;
+    }
+
+    ul,
+    ol {
+      padding-left: 1.4em;
+    }
+
+    ul {
+      list-style: disc;
+    }
+
+    ol {
+      list-style: decimal;
+    }
+
+    li + li {
+      margin-top: 0.35em;
+    }
+
+    li::marker {
+      color: var(--muted);
+    }
+
+    blockquote {
+      padding-left: 1.25em;
+      border-left: 2px solid var(--line);
+      color: var(--muted);
+    }
+
+    code {
+      padding: 0.15em 0.35em;
+      background-color: var(--code-bg);
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+    }
+
+    pre {
+      @apply code-block;
+    }
+
+    pre code {
+      padding: 0;
+      background: none;
+      font-size: inherit;
+    }
+
+    hr {
+      margin-block: 2.5em;
+      border-color: var(--line);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+    }
+
+    table {
+      display: block;
+      overflow-x: auto;
+      font-size: 1rem;
+    }
+
+    th,
+    td {
+      padding: 0.4em 1em 0.4em 0;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+  }
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
   }
 }

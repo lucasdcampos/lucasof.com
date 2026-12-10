@@ -2,6 +2,7 @@
 title: Vibe Coding e o futuro da programação
 date: 2026-02-19
 description: O que eu acho de Vibe Coding e IAs para programar
+lang: pt
 ---
 
 Recentemente venho usando bastante agentes de IA avançados providenciados pelo meu trabalho, como o Claude Sonnet 4.5 e afins,
