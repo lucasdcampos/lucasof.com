@@ -1,7 +1,8 @@
 import { Link } from 'react-router-dom';
 import Avatar from '../components/Avatar';
 import PostList from '../components/PostList';
-import { projects } from '../data/projects';
+import { useProjects } from '../data/projects';
+import { useT } from '../hooks/useLang';
 import { usePageTitle } from '../hooks/usePageTitle';
 import { posts } from '../lib/posts';
 
@@ -31,6 +32,8 @@ function Section({ title, moreLabel, moreHref, children }: SectionProps) {
 
 export default function Home() {
   usePageTitle();
+  const t = useT();
+  const projects = useProjects();
 
   return (
     <>
@@ -38,23 +41,24 @@ export default function Home() {
         <Avatar className="size-32 shrink-0 rounded-md sm:size-44" />
         <div>
           <h1 className="text-3xl leading-tight font-bold">Lucas Maciel de Campos</h1>
-          <p className="mt-1 text-muted">Fullstack developer in São Paulo, Brazil</p>
+          <p className="mt-1 text-muted">{t('Fullstack developer in São Paulo, Brazil', 'Desenvolvedor fullstack em São Paulo')}</p>
           <p className="mt-4">
-            I like to create random stuff: a programming language, a game engine, a Remote Play
-            client for the PS5. At work, I build crypto payments. This is my home base on the
-            internet, where I keep my projects and sometimes write.
+            {t(
+              'I like to create random stuff: a programming language, a game engine, a Remote Play client for the PS5. At work, I build crypto payments. This is my home base on the internet, where I keep my projects and sometimes write.',
+              'Gosto de criar coisas aleatórias: uma linguagem de programação, uma game engine, um cliente de Remote Play para o PS5. No trabalho, construo pagamentos com cripto. Este é o meu cantinho na internet, onde guardo meus projetos e às vezes escrevo.'
+            )}
           </p>
           <p className="mt-3">
-            <Link to="/about" className="link">Read my story</Link>
+            <Link to="/about" className="link">{t('Read my story', 'Leia minha história')}</Link>
           </p>
         </div>
       </section>
 
-      <Section title="Blog" moreLabel="All posts" moreHref="/blog">
+      <Section title="Blog" moreLabel={t('All posts', 'Todos os posts')} moreHref="/blog">
         <PostList posts={posts.slice(0, RECENT_POSTS)} showYear />
       </Section>
 
-      <Section title="Projects" moreLabel="All projects" moreHref="/projects">
+      <Section title={t('Projects', 'Projetos')} moreLabel={t('All projects', 'Todos os projetos')} moreHref="/projects">
         <ul className="space-y-3">
           {projects.slice(0, TOP_PROJECTS).map(project => (
             <li key={project.id}>
@@ -67,7 +71,7 @@ export default function Home() {
                 </span>
                 <span className="block text-muted">
                   {project.summary}
-                  {project.work && ' (work)'}
+                  {project.work && t(' (work)', ' (trabalho)')}
                 </span>
               </Link>
             </li>

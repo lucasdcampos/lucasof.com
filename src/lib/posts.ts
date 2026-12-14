@@ -49,6 +49,10 @@ export function findPost(slug?: string): Post | undefined {
   return allPosts.find(post => post.slug === slug);
 }
 
-export function formatDate(date: string, options: Intl.DateTimeFormatOptions): string {
-  return new Date(date).toLocaleDateString('en-US', { ...options, timeZone: 'UTC' });
+export function formatDate(
+  date: string,
+  options: Intl.DateTimeFormatOptions,
+  locale = 'en-US'
+): string {
+  return new Date(date).toLocaleDateString(locale, { ...options, timeZone: 'UTC' });
 }

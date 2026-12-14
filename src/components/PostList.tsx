@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { useLang } from '../hooks/useLang';
 import { formatDate, type Post } from '../lib/posts';
 
 interface PostListProps {
@@ -8,6 +9,8 @@ interface PostListProps {
 }
 
 export default function PostList({ posts, showYear = false }: PostListProps) {
+  const { lang } = useLang();
+
   return (
     <ul className="space-y-5">
       {posts.map(post => (
@@ -27,7 +30,8 @@ export default function PostList({ posts, showYear = false }: PostListProps) {
             </span>
             <span className="block text-muted">
               <span lang={post.lang}>{post.description}</span>
-              {post.lang === 'pt' && ' (in Portuguese)'}
+              {lang === 'en' && post.lang === 'pt' && ' (in Portuguese)'}
+              {lang === 'pt' && post.lang !== 'pt' && ' (em inglês)'}
             </span>
           </Link>
         </li>

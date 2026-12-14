@@ -3,6 +3,7 @@ import { FiMaximize2 } from 'react-icons/fi';
 import { Link } from 'react-router-dom';
 import type { Project } from '../data/projects';
 import { stackIcons } from '../data/stackIcons';
+import { useT } from '../hooks/useLang';
 
 interface ProjectCardProps {
   project: Project;
@@ -13,6 +14,7 @@ interface ProjectCardProps {
 export default function ProjectCard({ project, wide = false }: ProjectCardProps) {
   const { id, name, small, work, date, description, stack, image } = project;
   const link = useRef<HTMLAnchorElement>(null);
+  const t = useT();
 
   return (
     <li
@@ -49,7 +51,7 @@ export default function ProjectCard({ project, wide = false }: ProjectCardProps)
               {name}
             </Link>
           </h3>
-          {work && <span className="mr-auto rounded-sm bg-fg px-1.5 text-sm font-medium text-bg">Work</span>}
+          {work && <span className="mr-auto rounded-sm bg-fg px-1.5 text-sm font-medium text-bg">{t('Work', 'Trabalho')}</span>}
           {date && <span className="text-sm text-muted">{date}</span>}
         </div>
 
@@ -75,7 +77,7 @@ export default function ProjectCard({ project, wide = false }: ProjectCardProps)
             aria-hidden="true"
             className="flex shrink-0 items-center gap-1.5 text-sm font-medium text-accent underline-offset-4 group-hover:underline"
           >
-            Details
+            {t('Details', 'Detalhes')}
             <FiMaximize2 size={13} />
           </span>
         </div>

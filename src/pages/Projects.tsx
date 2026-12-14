@@ -4,12 +4,10 @@ import ContributionCalendar from '../components/ContributionCalendar';
 import PageHeader from '../components/PageHeader';
 import ProjectCard from '../components/ProjectCard';
 import ProjectModal from '../components/ProjectModal';
-import { projects } from '../data/projects';
+import { projects, useProjects } from '../data/projects';
+import { useT } from '../hooks/useLang';
 import { usePageTitle } from '../hooks/usePageTitle';
 import NotFound from './NotFound';
-
-const mainProjects = projects.filter(project => !project.small);
-const smallProjects = projects.filter(project => project.small);
 
 /** Serves /projects and /projects/:id, which is the same page with a project open over it. */
 export default function Projects() {
@@ -20,11 +18,15 @@ export default function Projects() {
 }
 
 function ProjectGrid({ openId }: { openId?: string }) {
-  const openProject = projects.find(project => project.id === openId);
+  const t = useT();
+  const localized = useProjects();
+  const mainProjects = localized.filter(project => !project.small);
+  const smallProjects = localized.filter(project => project.small);
+  const openProject = localized.find(project => project.id === openId);
   const { state, key } = useLocation();
   const navigate = useNavigate();
   const closedKey = useRef<string>(null);
-  usePageTitle(openProject?.name ?? 'Projects');
+  usePageTitle(openProject?.name ?? t('Projects', 'Projetos'));
 
   const close = () => {
     // Going back takes a moment. A second click meanwhile must not go back twice.
@@ -41,11 +43,14 @@ function ProjectGrid({ openId }: { openId?: string }) {
 
   return (
     <>
-      <PageHeader title="Projects">
-        What I build at work and in my free time. Open a project to see how it works.
+      <PageHeader title={t('Projects', 'Projetos')}>
+        {t(
+          'What I build at work and in my free time. Open a project to see how it works.',
+          'O que eu construo no trabalho e no meu tempo livre. Abra um projeto para ver como ele funciona.'
+        )}
       </PageHeader>
 
-      <section aria-label="Main projects">
+      <section aria-label={t('Main projects', 'Projetos principais')}>
         <ul className="grid gap-5 sm:grid-cols-2">
           {mainProjects.map((project, index) => (
             <ProjectCard key={project.id} project={project} wide={index === 0} />
@@ -54,7 +59,7 @@ function ProjectGrid({ openId }: { openId?: string }) {
       </section>
 
       <section className="mt-16">
-        <h2 className="mb-5 border-b border-line pb-2 text-lg font-semibold">Smaller projects</h2>
+        <h2 className="mb-5 border-b border-line pb-2 text-lg font-semibold">{t('Smaller projects', 'Projetos menores')}</h2>
         <ul className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
           {smallProjects.map(project => (
             <ProjectCard key={project.id} project={project} />

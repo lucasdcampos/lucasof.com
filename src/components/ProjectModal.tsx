@@ -3,6 +3,7 @@ import { FaGithub } from 'react-icons/fa';
 import { FiExternalLink, FiX } from 'react-icons/fi';
 import type { Project } from '../data/projects';
 import { stackIcons } from '../data/stackIcons';
+import { useT } from '../hooks/useLang';
 
 interface ProjectModalProps {
   project: Project;
@@ -12,6 +13,7 @@ interface ProjectModalProps {
 export default function ProjectModal({ project, onClose }: ProjectModalProps) {
   const { name, work, date, details, features, code, stack, image, links } = project;
   const dialog = useRef<HTMLDialogElement>(null);
+  const t = useT();
 
   useLayoutEffect(() => {
     const element = dialog.current!;
@@ -40,7 +42,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
       <button
         type="button"
         onClick={onClose}
-        aria-label="Close"
+        aria-label={t('Close', 'Fechar')}
         className="absolute top-3 right-3 z-10 rounded-full border border-line bg-bg p-2 hover:text-accent"
       >
         <FiX size={18} />
@@ -51,7 +53,12 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           <h2 id="project-name" className="text-3xl leading-tight font-bold pr-12">{name}</h2>
           {date && <p className="mt-1 text-muted">{date}</p>}
           {work && (
-            <p className="mt-1 text-muted">Built as part of my job. It belongs to the company.</p>
+            <p className="mt-1 text-muted">
+              {t(
+                'Built as part of my job. It belongs to the company.',
+                'Feito como parte do meu trabalho. Pertence à empresa.'
+              )}
+            </p>
           )}
           <ul className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5">
             {stack.map(item => {
@@ -94,7 +101,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
           ))}
         </div>
 
-        <h3 className="mt-7 text-lg font-semibold">Highlights</h3>
+        <h3 className="mt-7 text-lg font-semibold">{t('Highlights', 'Destaques')}</h3>
         <ul className="mt-2 max-w-[39rem] list-disc space-y-1.5 pl-5 marker:text-muted">
           {features.map(feature => (
             <li key={feature}>{feature}</li>
@@ -104,7 +111,7 @@ export default function ProjectModal({ project, onClose }: ProjectModalProps) {
         {code && (
           <>
             <p className="mt-7">{code.caption}</p>
-            <pre className="code-block mt-3" tabIndex={0} aria-label={`${name} code sample`}>
+            <pre className="code-block mt-3" tabIndex={0} aria-label={t(`${name} code sample`, `Exemplo de código de ${name}`)}>
               <code>{code.source}</code>
             </pre>
           </>

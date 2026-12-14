@@ -1,12 +1,14 @@
 import { lazy, Suspense, useState } from 'react';
 import { GiDinosaurRex } from 'react-icons/gi';
 import { Link } from 'react-router-dom';
+import { useT } from '../hooks/useLang';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 const ChromeDinoGame = lazy(() => import('react-chrome-dino'));
 
 export default function NotFound() {
-  usePageTitle('Page not found');
+  const t = useT();
+  usePageTitle(t('Page not found', 'Página não encontrada'));
   const [isPlaying, setIsPlaying] = useState(false);
 
   if (isPlaying) {
@@ -19,9 +21,9 @@ export default function NotFound() {
           </Suspense>
         </div>
         <p className="mt-6 flex justify-between text-muted">
-          Press space to jump.
+          {t('Press space to jump.', 'Aperte espaço para pular.')}
           <button type="button" onClick={() => setIsPlaying(false)} className="link">
-            Exit
+            {t('Exit', 'Sair')}
           </button>
         </p>
       </>
@@ -31,9 +33,9 @@ export default function NotFound() {
   return (
     <>
       <h1 className="text-3xl font-bold">404</h1>
-      <p className="mt-2 text-muted">Page went to the void.</p>
+      <p className="mt-2 text-muted">{t('Page went to the void.', 'A página foi para o vazio.')}</p>
       <p className="mt-6">
-        <Link to="/" className="link">Back to home</Link>
+        <Link to="/" className="link">{t('Back to home', 'Voltar ao início')}</Link>
       </p>
       <button
         type="button"

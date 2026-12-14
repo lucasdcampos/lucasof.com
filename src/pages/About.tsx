@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import PageHeader from '../components/PageHeader';
+import { useLang } from '../hooks/useLang';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 function Chapter({ when, children }: { when: string; children: ReactNode }) {
@@ -21,6 +22,78 @@ function ProjectLink({ id, children }: { id: string; children: ReactNode }) {
 }
 
 export default function About() {
+  const { lang } = useLang();
+  return lang === 'pt' ? <AboutPt /> : <AboutEn />;
+}
+
+function AboutPt() {
+  usePageTitle('Sobre');
+
+  return (
+    <>
+      <PageHeader title="Sobre">Como saí dos mods de Minecraft e cheguei aos pagamentos com cripto.</PageHeader>
+
+      <div className="space-y-9">
+        <Chapter when="2015">
+          <p>
+            Comecei a programar aos 10 anos, escrevendo programas simples em VB.NET e criando mods
+            de Minecraft com Java.
+          </p>
+        </Chapter>
+
+        <Chapter when="2018">
+          <p>
+            Passei para C# com a Unity. No ano anterior, eu tinha feito um jogo de plataforma no
+            Construct 2, e anos depois eu o refaria na Unity como{' '}
+            <ProjectLink id="cold-race">Cold Race</ProjectLink>.
+          </p>
+        </Chapter>
+
+        <Chapter when="2021">
+          <p>
+            Foi quando comecei a levar a programação a sério. O remake do Cold Race é dessa época, e
+            é um dos projetos que me ensinaram a programar.
+          </p>
+          <p>
+            Depois disso, levei o C# para fora da Unity e comecei a construir minhas próprias
+            aplicações. Também me interessei por programação de baixo nível e de sistemas, e dá para
+            ver isso no que fiz em seguida: <ProjectLink id="spot">Spot</ProjectLink>, uma game
+            engine, <ProjectLink id="libra">Libra</ProjectLink>, uma linguagem de programação em
+            português, e <ProjectLink id="svm">SVM</ProjectLink>, uma pequena máquina virtual que
+            escrevi para aprender C.
+          </p>
+        </Chapter>
+
+        <Chapter when="2024">
+          <p>Entrei na faculdade: Análise e Desenvolvimento de Sistemas na Fatec.</p>
+        </Chapter>
+
+        <Chapter when="2025">
+          <p>
+            Entrei na Decentralized Security Labs como desenvolvedor full stack, trabalhando no
+            ecossistema cripto. Lá, sou o principal desenvolvedor do{' '}
+            <ProjectLink id="alfred-space">Alfred Space</ProjectLink>.
+          </p>
+        </Chapter>
+
+        <Chapter when="Hoje">
+          <p>
+            No meio do caminho, a IA apareceu e deixou o desenvolvimento muito mais rápido. Ainda
+            gosto de escrever um pouco de código à mão de vez em quando.
+          </p>
+          <p>
+            Você pode ver esses e outros projetos na{' '}
+            <Link to="/projects" className="link">página de projetos</Link>. Se quiser conversar
+            sobre qualquer um deles, ou só dar um oi,{' '}
+            <Link to="/contact" className="link">entre em contato</Link>.
+          </p>
+        </Chapter>
+      </div>
+    </>
+  );
+}
+
+function AboutEn() {
   usePageTitle('About');
 
   return (

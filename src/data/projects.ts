@@ -1,3 +1,7 @@
+import { useMemo } from 'react';
+import { useLang } from '../hooks/useLang';
+import { linkLabelsPt, projectsPt } from './projects.pt';
+
 export interface Project {
   /** Address that opens the project's details: /projects/id */
   id: string;
@@ -391,7 +395,7 @@ fim`,
       'This is my blog and portfolio, and my home base on the internet. Posts are Markdown files in the repository, so publishing one is just a commit.',
       'The photo on the home page and the contribution calendar come from my GitHub profile, so they stay up to date by themselves.',
     ],
-    features: ['Light and dark themes', 'A link to share for each project', 'Something hidden on the 404 page'],
+    features: ['Light and dark themes', 'English and Portuguese versions', 'A link to share for each project', 'Something hidden on the 404 page'],
     stack: ['TypeScript', 'React', 'Tailwind'],
     image: {
       src: '/projects/lucasof-com.webp',
@@ -402,3 +406,29 @@ fim`,
     links: [{ label: 'GitHub', href: 'https://github.com/lucasdcampos/lucasof.com' }],
   },
 ];
+
+/** The projects in the current language. */
+export function useProjects(): Project[] {
+  const { lang } = useLang();
+  return useMemo(() => {
+    if (lang !== 'pt') return projects;
+    return projects.map(project => {
+      const pt = projectsPt[project.id];
+      if (!pt) return project;
+      return {
+        ...project,
+        date: pt.date ?? project.date,
+        summary: pt.summary ?? project.summary,
+        description: pt.description ?? project.description,
+        details: pt.details ?? project.details,
+        features: pt.features ?? project.features,
+        code: project.code && { ...project.code, caption: pt.codeCaption ?? project.code.caption },
+        image: { ...project.image, alt: pt.imageAlt ?? project.image.alt },
+        links: project.links.map(link => ({
+          ...link,
+          label: pt.linkLabels?.[link.label] ?? linkLabelsPt[link.label] ?? link.label,
+        })),
+      };
+    });
+  }, [lang]);
+}
